@@ -1,4 +1,5 @@
 from typing import Annotated
+from enum import Enum
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
@@ -35,3 +36,20 @@ class MovieRead(BaseModel):
     @classmethod
     def genre_names(cls, value):
         return [getattr(genre, "name", genre) for genre in value or []]
+
+class Intent(str, Enum):
+    RECOMMEND = "recommend"
+    MOVIE_INFO = "movie_info"
+    BY_PERSON = "by_person"
+    UNKNOWN = "unknown"
+
+class ParsedQuery(BaseModel):
+    intent: Intent = Intent.UNKNOWN
+    title: str | None = None
+    genres: list[str] = Field(default_factory=list)
+    year: int | None = None
+    director: str | None = None
+    actor: str | None = None
+
+    def has_filters(self) -> bool:
+        return any([self.title, self.genres, self.years, self.directors, self.actor])
