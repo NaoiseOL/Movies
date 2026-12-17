@@ -20,7 +20,7 @@ def load_credits(credits_csv: Path, top_cast: int) -> dict[int, tuple[str | None
             director = next(
                 (c["name"] for c in json.loads(row["crew"]) if c["job"] == "Director"), None
             )
-            credits[int(row["movie_id"])] = (director, " , ".join(c["name"] for c in cast))
+            credits[int(row["movie_id"])] = (director, ", ".join(c["name"] for c in cast))
     return credits
 
 def ingest(movies_csv: Path, credits_csv: Path, engine: Engine, top_cast: int = 5) -> int:
